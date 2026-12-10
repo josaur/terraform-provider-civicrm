@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **`civicrm_group`**: `saved_search_id` to manage smart groups. Also exported by the data source.
+- **`data.civicrm_option_group`**: look up an option group by name.
 - Documentation for publishing and using the provider
 - PUBLISHING.md with detailed instructions for maintainers
 - terraform-registry-manifest.json for Terraform Registry compatibility
