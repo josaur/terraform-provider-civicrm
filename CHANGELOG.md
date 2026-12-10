@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`civicrm_civirules_rule`**: `trigger_params` now accepts JSON as documented. PHP-serialized strings keep working. The data source returns JSON.
 
 ### Added
+- **`civicrm_mosaico_template`**: manage templates of the Mosaico extension.
 - **`civicrm_civioffice_document_editor`**: resource and data source for CiviOffice document editors.
 - Documentation for publishing and using the provider
 - PUBLISHING.md with detailed instructions for maintainers
