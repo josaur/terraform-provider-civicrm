@@ -30,9 +30,12 @@ resource "civicrm_civirules_rule_condition" "check_type" {
 
 `condition_params` is a `jsonencode(...)`-formatted JSON string on the Terraform side (type
 `jsontypes.Normalized`, so key order and whitespace differences don't cause drift). CiviRules
-itself stores this PHP `serialize()`-encoded and reads it back with `unserialize()`; this
-resource converts JSON to and from that format automatically, so config only ever deals with
-JSON.
+stores it PHP `serialize()`-encoded. Depending on the CiviRules version, either CiviCRM or the
+provider does that encoding; the provider detects which from the field metadata.
+
+Provider 1.1.7 and earlier encoded the value twice on newer CiviRules versions (observed with
+3.46), leaving the record unusable. Such records show up as a change in the next plan and are
+repaired by applying it.
 
 ## Argument Reference
 

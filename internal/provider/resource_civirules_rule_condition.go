@@ -118,16 +118,12 @@ func (r *CiviRulesRuleConditionResource) Create(ctx context.Context, req resourc
 		"negate":       plan.Negate.ValueBool(),
 	}
 	if !plan.ConditionParams.IsNull() && !plan.ConditionParams.IsUnknown() && plan.ConditionParams.ValueString() != "" {
-		decoded, err := decodeJSONAttribute(plan.ConditionParams.ValueString())
+		params, err := r.client.civiRulesParamsValue("CiviRulesRuleCondition", "condition_params", plan.ConditionParams.ValueString())
 		if err != nil {
-			resp.Diagnostics.AddAttributeError(
-				path.Root("condition_params"),
-				"Invalid condition_params JSON",
-				"condition_params must be valid JSON (e.g. produced by jsonencode(...)): "+err.Error(),
-			)
+			resp.Diagnostics.AddAttributeError(path.Root("condition_params"), "Invalid condition_params", err.Error())
 			return
 		}
-		values["condition_params"] = phpSerialize(decoded)
+		values["condition_params"] = params
 	}
 
 	result, err := r.client.Create("CiviRulesRuleCondition", values)
@@ -183,16 +179,12 @@ func (r *CiviRulesRuleConditionResource) Update(ctx context.Context, req resourc
 		"negate":       plan.Negate.ValueBool(),
 	}
 	if !plan.ConditionParams.IsNull() && !plan.ConditionParams.IsUnknown() && plan.ConditionParams.ValueString() != "" {
-		decoded, err := decodeJSONAttribute(plan.ConditionParams.ValueString())
+		params, err := r.client.civiRulesParamsValue("CiviRulesRuleCondition", "condition_params", plan.ConditionParams.ValueString())
 		if err != nil {
-			resp.Diagnostics.AddAttributeError(
-				path.Root("condition_params"),
-				"Invalid condition_params JSON",
-				"condition_params must be valid JSON (e.g. produced by jsonencode(...)): "+err.Error(),
-			)
+			resp.Diagnostics.AddAttributeError(path.Root("condition_params"), "Invalid condition_params", err.Error())
 			return
 		}
-		values["condition_params"] = phpSerialize(decoded)
+		values["condition_params"] = params
 	} else {
 		values["condition_params"] = nil
 	}
@@ -250,25 +242,12 @@ func (r *CiviRulesRuleConditionResource) mapResultToState(result map[string]any,
 	if v, ok := GetInt64(result, "condition_id"); ok {
 		model.ConditionID = types.Int64Value(v)
 	}
-	if v, ok := GetString(result, "condition_params"); ok && v != "" {
-		decoded, err := phpUnserialize(v)
-		if err != nil {
-			diags.AddAttributeError(
-				path.Root("condition_params"),
-				"Could not decode condition_params",
-				"CiviRules returned condition_params that is not valid PHP serialize() data: "+err.Error(),
-			)
-			return
-		}
-		encoded, err := encodeJSONAttribute(decoded)
-		if err != nil {
-			diags.AddAttributeError(
-				path.Root("condition_params"),
-				"Could not encode condition_params",
-				err.Error(),
-			)
-			return
-		}
+	encoded, ok, err := civiRulesParamsJSON(result["condition_params"])
+	if err != nil {
+		diags.AddAttributeError(path.Root("condition_params"), "Could not decode condition_params", err.Error())
+		return
+	}
+	if ok {
 		model.ConditionParams = jsontypes.NewNormalizedValue(encoded)
 	} else {
 		model.ConditionParams = jsontypes.NewNormalizedNull()

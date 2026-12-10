@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **`civicrm_custom_field`**: `data_type` and `html_type` are now validated at plan time. An invalid `data_type` could leave a field without a database column on CiviCRM 6.6, breaking every view of the extended entity (#15). Values that older docs listed but CiviCRM no longer knows (`Multi-Select`, `AdvMulti-Select`, `Select State/Province`, `Select Country`, `EntityRef`) are now rejected.
+- **`civicrm_civirules_rule_action` / `civicrm_civirules_rule_condition`**: `action_params` and `condition_params` were encoded twice on CiviRules versions that serialize these fields themselves, failing with "inconsistent result after apply" and leaving unusable records. Affected records are repaired by the next apply.
+- **`civicrm_civirules_rule`**: `trigger_params` now accepts JSON as documented. PHP-serialized strings keep working. The data source returns JSON.
 
 ### Added
 - Documentation for publishing and using the provider

@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -18,6 +19,9 @@ type Client struct {
 	baseURL    string
 	apiKey     string
 	httpClient *http.Client
+
+	// serializedFields caches fieldIsSerialized results ("Entity.field" -> bool).
+	serializedFields sync.Map
 }
 
 // APIResponse represents the standard CiviCRM API v4 response

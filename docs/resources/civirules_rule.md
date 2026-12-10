@@ -73,7 +73,7 @@ The following arguments are supported:
 
 ### Optional
 
-- `trigger_params` (String) JSON-encoded parameters for the trigger. Content depends on the trigger type (e.g. `{"case_type_id": "3"}` for case triggers). Leave empty if the trigger requires no parameters.
+- `trigger_params` (String) Parameters for the trigger as a JSON string, e.g. `jsonencode({ group_id = 4 })`. The provider converts it to the PHP `serialize()` format CiviRules reads. A PHP-serialized string is also accepted and stored unchanged. Earlier provider versions stored JSON as is, which CiviRules cannot read; such rules show up as a change in the next plan. Content depends on the trigger type. Leave empty if the trigger requires no parameters.
 - `description` (String) Optional description of what this rule does.
 - `help_text` (String) Optional help text shown to admins in the CiviRules UI.
 - `is_active` (Boolean) Whether the rule is active. Default: `true`.
