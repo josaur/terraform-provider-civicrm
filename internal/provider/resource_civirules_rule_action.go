@@ -114,16 +114,12 @@ func (r *CiviRulesRuleActionResource) Create(ctx context.Context, req resource.C
 		"is_active": plan.IsActive.ValueBool(),
 	}
 	if !plan.ActionParams.IsNull() && !plan.ActionParams.IsUnknown() && plan.ActionParams.ValueString() != "" {
-		decoded, err := decodeJSONAttribute(plan.ActionParams.ValueString())
+		params, err := r.client.civiRulesParamsValue("CiviRulesRuleAction", "action_params", plan.ActionParams.ValueString())
 		if err != nil {
-			resp.Diagnostics.AddAttributeError(
-				path.Root("action_params"),
-				"Invalid action_params JSON",
-				"action_params must be valid JSON (e.g. produced by jsonencode(...)): "+err.Error(),
-			)
+			resp.Diagnostics.AddAttributeError(path.Root("action_params"), "Invalid action_params", err.Error())
 			return
 		}
-		values["action_params"] = phpSerialize(decoded)
+		values["action_params"] = params
 	}
 	if !plan.Delay.IsNull() && !plan.Delay.IsUnknown() && plan.Delay.ValueString() != "" {
 		values["delay"] = plan.Delay.ValueString()
@@ -181,16 +177,12 @@ func (r *CiviRulesRuleActionResource) Update(ctx context.Context, req resource.U
 		"is_active": plan.IsActive.ValueBool(),
 	}
 	if !plan.ActionParams.IsNull() && !plan.ActionParams.IsUnknown() && plan.ActionParams.ValueString() != "" {
-		decoded, err := decodeJSONAttribute(plan.ActionParams.ValueString())
+		params, err := r.client.civiRulesParamsValue("CiviRulesRuleAction", "action_params", plan.ActionParams.ValueString())
 		if err != nil {
-			resp.Diagnostics.AddAttributeError(
-				path.Root("action_params"),
-				"Invalid action_params JSON",
-				"action_params must be valid JSON (e.g. produced by jsonencode(...)): "+err.Error(),
-			)
+			resp.Diagnostics.AddAttributeError(path.Root("action_params"), "Invalid action_params", err.Error())
 			return
 		}
-		values["action_params"] = phpSerialize(decoded)
+		values["action_params"] = params
 	} else {
 		values["action_params"] = nil
 	}
@@ -253,25 +245,12 @@ func (r *CiviRulesRuleActionResource) mapResultToState(result map[string]any, mo
 	if v, ok := GetInt64(result, "action_id"); ok {
 		model.ActionID = types.Int64Value(v)
 	}
-	if v, ok := GetString(result, "action_params"); ok && v != "" {
-		decoded, err := phpUnserialize(v)
-		if err != nil {
-			diags.AddAttributeError(
-				path.Root("action_params"),
-				"Could not decode action_params",
-				"CiviRules returned action_params that is not valid PHP serialize() data: "+err.Error(),
-			)
-			return
-		}
-		encoded, err := encodeJSONAttribute(decoded)
-		if err != nil {
-			diags.AddAttributeError(
-				path.Root("action_params"),
-				"Could not encode action_params",
-				err.Error(),
-			)
-			return
-		}
+	encoded, ok, err := civiRulesParamsJSON(result["action_params"])
+	if err != nil {
+		diags.AddAttributeError(path.Root("action_params"), "Could not decode action_params", err.Error())
+		return
+	}
+	if ok {
 		model.ActionParams = jsontypes.NewNormalizedValue(encoded)
 	} else {
 		model.ActionParams = jsontypes.NewNormalizedNull()

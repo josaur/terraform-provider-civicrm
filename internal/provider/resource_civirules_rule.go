@@ -73,7 +73,7 @@ func (r *CiviRulesRuleResource) Schema(_ context.Context, _ resource.SchemaReque
 				Required:    true,
 			},
 			"trigger_params": schema.StringAttribute{
-				Description: "JSON-encoded parameters for the trigger. Content depends on the trigger type. For case triggers this typically contains the case_type_id. Leave empty if the trigger requires no parameters.",
+				Description: "Parameters for the trigger, as a JSON string (e.g. jsonencode({group_id = 4})). The provider converts it to the PHP serialize() format CiviRules reads. A PHP-serialized string is also accepted and stored unchanged. Content depends on the trigger type. Leave empty if the trigger requires no parameters.",
 				Optional:    true,
 			},
 			"description": schema.StringAttribute{
@@ -130,7 +130,12 @@ func (r *CiviRulesRuleResource) Create(ctx context.Context, req resource.CreateR
 		"is_debug":  plan.IsDebug.ValueBool(),
 	}
 	if !plan.TriggerParams.IsNull() && !plan.TriggerParams.IsUnknown() && plan.TriggerParams.ValueString() != "" {
-		values["trigger_params"] = plan.TriggerParams.ValueString()
+		params, err := triggerParamsValue(plan.TriggerParams.ValueString())
+		if err != nil {
+			resp.Diagnostics.AddAttributeError(path.Root("trigger_params"), "Invalid trigger_params", err.Error())
+			return
+		}
+		values["trigger_params"] = params
 	}
 	if !plan.Description.IsNull() && !plan.Description.IsUnknown() {
 		values["description"] = plan.Description.ValueString()
@@ -195,7 +200,12 @@ func (r *CiviRulesRuleResource) Update(ctx context.Context, req resource.UpdateR
 		"is_debug":   plan.IsDebug.ValueBool(),
 	}
 	if !plan.TriggerParams.IsNull() && !plan.TriggerParams.IsUnknown() && plan.TriggerParams.ValueString() != "" {
-		values["trigger_params"] = plan.TriggerParams.ValueString()
+		params, err := triggerParamsValue(plan.TriggerParams.ValueString())
+		if err != nil {
+			resp.Diagnostics.AddAttributeError(path.Root("trigger_params"), "Invalid trigger_params", err.Error())
+			return
+		}
+		values["trigger_params"] = params
 	} else {
 		values["trigger_params"] = nil
 	}
@@ -267,7 +277,12 @@ func (r *CiviRulesRuleResource) mapResultToState(result map[string]any, model *C
 		model.TriggerID = types.Int64Value(v)
 	}
 	if v, ok := GetString(result, "trigger_params"); ok && v != "" {
-		model.TriggerParams = types.StringValue(v)
+		// model still holds the planned or previous value at this point.
+		state, err := triggerParamsState(v, model.TriggerParams.ValueString())
+		if err != nil {
+			state = v
+		}
+		model.TriggerParams = types.StringValue(state)
 	} else {
 		model.TriggerParams = types.StringNull()
 	}
