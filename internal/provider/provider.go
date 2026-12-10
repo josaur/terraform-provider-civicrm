@@ -189,6 +189,7 @@ func (p *CiviCRMProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewOptionValueResource,
 		NewEckEntityTypeResource,
 		NewEckSubtypeResource,
+		NewMosaicoTemplateResource,
 		NewCiviOfficeDocumentEditorResource,
 		NewMessageTemplateResource,
 		NewSavedSearchResource,
