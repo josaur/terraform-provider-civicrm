@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`civicrm_civirules_rule`**: `trigger_params` now accepts JSON as documented. PHP-serialized strings keep working. The data source returns JSON.
 
 ### Added
+- **`civicrm_afform`**: manage FormBuilder forms.
 - **`civicrm_location_type`**, **`civicrm_word_replacement`**, **`civicrm_job`**.
 - **`civicrm_group`**: `saved_search_id` to manage smart groups. Also exported by the data source.
 - **`data.civicrm_option_group`**: look up an option group by name.
