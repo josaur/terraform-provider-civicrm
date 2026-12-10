@@ -12,11 +12,13 @@ import (
 )
 
 // This file implements data sources that find one record of an APIv4 entity by
-// its machine name, so that configurations do not need numeric IDs.
+// what a configuration knows about it, usually its machine name, so that
+// configurations do not need numeric IDs.
 
 type lookupKey struct {
-	name        string // Terraform attribute name
-	apiName     string // APIv4 filter
+	name        string    // Terraform attribute name
+	apiName     string    // APIv4 filter
+	kind        fieldKind // kindString or kindInt
 	description string
 }
 
@@ -48,7 +50,11 @@ func (d *lookupDataSource) Schema(_ context.Context, _ datasource.SchemaRequest,
 		"id": schema.Int64Attribute{Description: "Unique ID.", Computed: true},
 	}
 	for _, k := range d.spec.keys {
-		attributes[k.name] = schema.StringAttribute{Description: k.description, Required: true}
+		if k.kind == kindInt {
+			attributes[k.name] = schema.Int64Attribute{Description: k.description, Required: true}
+		} else {
+			attributes[k.name] = schema.StringAttribute{Description: k.description, Required: true}
+		}
 	}
 	for _, f := range d.spec.fields {
 		switch f.kind {
@@ -80,6 +86,13 @@ func (d *lookupDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 	where := [][]any{}
 	criteria := []string{}
 	for _, k := range d.spec.keys {
+		if k.kind == kindInt {
+			var v types.Int64
+			resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(k.name), &v)...)
+			where = append(where, []any{k.apiName, "=", v.ValueInt64()})
+			criteria = append(criteria, fmt.Sprintf("%s %d", k.name, v.ValueInt64()))
+			continue
+		}
 		var v types.String
 		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(k.name), &v)...)
 		where = append(where, []any{k.apiName, "=", v.ValueString()})

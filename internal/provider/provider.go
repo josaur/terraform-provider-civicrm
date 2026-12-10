@@ -236,6 +236,7 @@ func (p *CiviCRMProvider) DataSources(ctx context.Context) []func() datasource.D
 		NewOptionValueDataSource,
 		NewTagDataSource,
 		NewFinancialTypeDataSource,
+		NewUserContactDataSource,
 		// END GENERATED DATASOURCES
 	}
 }

@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **`civicrm_setting`**, **`civicrm_financial_type`**, **`civicrm_group_contact`**.
+- **`data.civicrm_user_contact`**: find the contact of a CMS user account.
 - Data sources **`civicrm_custom_group`**, **`civicrm_custom_field`**, **`civicrm_option_value`**, **`civicrm_tag`**, **`civicrm_financial_type`**: look up records by name instead of hard-coding IDs.
 - **`civicrm_profile`** and **`civicrm_profile_field`**: manage profiles.
 - **`civicrm_dedupe_rule_group`** and **`civicrm_dedupe_rule`**: manage dedupe rules.

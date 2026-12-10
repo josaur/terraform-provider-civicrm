@@ -73,3 +73,14 @@ var NewFinancialTypeDataSource = newLookupDataSource(lookupSpec{
 		{name: "is_active", kind: kindBool, description: "Whether the financial type is active."},
 	},
 })
+
+var NewUserContactDataSource = newLookupDataSource(lookupSpec{
+	typeName:    "user_contact",
+	entity:      "UFMatch",
+	description: "Fetches the contact that belongs to a user account of the CMS (Drupal, WordPress, Standalone), e.g. to put a service account into a group.",
+	keys:        []lookupKey{{name: "uf_id", apiName: "uf_id", kind: kindInt, description: "ID of the user in the CMS."}},
+	fields: []entityField{
+		{name: "contact_id", kind: kindInt, description: "ID of the CiviCRM contact."},
+		{name: "uf_name", kind: kindString, description: "Name CiviCRM stores for the user, usually the e-mail address."},
+	},
+})
