@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`civicrm_group`**: `saved_search_id` to manage smart groups. Also exported by the data source.
 - **`data.civicrm_option_group`**: look up an option group by name.
 - **`civicrm_eck_entity_type`** and **`civicrm_eck_subtype`**: manage entity types of the Entity Construction Kit extension (#16).
+- **`civicrm_mosaico_template`**: manage templates of the Mosaico extension.
 - **`civicrm_civioffice_document_editor`**: resource and data source for CiviOffice document editors.
 - Documentation for publishing and using the provider
 - PUBLISHING.md with detailed instructions for maintainers
