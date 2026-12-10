@@ -35,7 +35,7 @@ In addition to the arguments above, the following attributes are exported:
 
 - `label` (String) Human-readable label of the rule.
 - `trigger_id` (Number) ID of the trigger that fires this rule.
-- `trigger_params` (String) Trigger parameters as JSON string.
+- `trigger_params` (String) Trigger parameters as a JSON string. The raw stored value is returned if it is not PHP `serialize()` data.
 - `description` (String) Description of the rule.
 - `help_text` (String) Help text shown in the CiviRules UI.
 - `is_active` (Boolean) Whether the rule is active.

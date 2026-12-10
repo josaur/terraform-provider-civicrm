@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -14,6 +15,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
@@ -22,6 +24,21 @@ var (
 	_ resource.Resource                = &CustomFieldResource{}
 	_ resource.ResourceWithConfigure   = &CustomFieldResource{}
 	_ resource.ResourceWithImportState = &CustomFieldResource{}
+)
+
+// Allowed values as reported by CustomField.getFields (loadOptions), the union
+// of CiviCRM 6.6 and 6.20. They are checked in the provider because CiviCRM 6.6
+// answers an unknown data_type with an error but has already saved the field
+// without a database column, which breaks every query on the extended entity.
+var (
+	customFieldDataTypes = []string{
+		"String", "Int", "Float", "Money", "Memo", "Date", "Boolean", "StateProvince",
+		"Country", "Currency", "File", "Link", "ContactReference", "EntityReference",
+	}
+	customFieldHTMLTypes = []string{
+		"Text", "TextArea", "Select", "Toggle", "Radio", "CheckBox", "Select Date",
+		"File", "RichTextEditor", "Autocomplete-Select", "Link", "Hidden",
+	}
 )
 
 // CustomFieldResource manages custom fields in CiviCRM.
@@ -95,12 +112,18 @@ func (r *CustomFieldResource) Schema(ctx context.Context, req resource.SchemaReq
 				Required:    true,
 			},
 			"data_type": schema.StringAttribute{
-				Description: "The data type. Options: 'String', 'Int', 'Float', 'Money', 'Memo', 'Date', 'Boolean', 'StateProvince', 'Country', 'File', 'Link', 'ContactReference', 'EntityReference'.",
+				Description: "The data type. Options: '" + strings.Join(customFieldDataTypes, "', '") + "'. 'Currency' is not available on older CiviCRM versions such as 6.6.",
 				Required:    true,
+				Validators: []validator.String{
+					stringOneOf(customFieldDataTypes...),
+				},
 			},
 			"html_type": schema.StringAttribute{
-				Description: "The HTML input type. Options: 'Text', 'TextArea', 'Select', 'Multi-Select', 'AdvMulti-Select', 'Radio', 'CheckBox', 'Select Date', 'Select State/Province', 'Select Country', 'File', 'Link', 'RichTextEditor', 'Autocomplete-Select', 'EntityRef'.",
+				Description: "The HTML input type. Options: '" + strings.Join(customFieldHTMLTypes, "', '") + "'. 'Toggle' is not available on older CiviCRM versions such as 6.6. Which types are allowed depends on data_type.",
 				Required:    true,
+				Validators: []validator.String{
+					stringOneOf(customFieldHTMLTypes...),
+				},
 			},
 			"default_value": schema.StringAttribute{
 				Description: "The default value for the field.",
