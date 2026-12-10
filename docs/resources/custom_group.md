@@ -84,7 +84,7 @@ The following arguments are supported:
 - `min_multiple` (Number) Minimum number of multiple records (if `is_multiple` is `true`).
 - `style` (String) The display style. Options: `Inline`, `Tab`, `Tab with table`. Default: `Inline`.
 - `table_name` (String) The database table name for storing custom field values. Auto-generated if not specified.
-- `weight` (Number) The display order weight. Default: `1`.
+- `weight` (Number) The display order weight. CiviCRM assigns it if unset, which is recommended. CiviCRM keeps weights consecutive and renumbers neighbouring records: a value higher than the next free position is capped, which fails the apply with "inconsistent result", and inserting at an occupied position moves the others, which shows up as a change if their weight is configured too.
 
 ## Attributes Reference
 

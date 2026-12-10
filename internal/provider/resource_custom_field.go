@@ -148,10 +148,9 @@ func (r *CustomFieldResource) Schema(ctx context.Context, req resource.SchemaReq
 				Default:     booldefault.StaticBool(false),
 			},
 			"weight": schema.Int64Attribute{
-				Description: "The display order weight. Default: 1.",
+				Description: "The display order weight. CiviCRM assigns it if unset. It also renumbers neighbouring records, so a configured value can be moved or capped.",
 				Optional:    true,
 				Computed:    true,
-				Default:     int64default.StaticInt64(1),
 			},
 			"help_pre": schema.StringAttribute{
 				Description: "Help text displayed before the field.",
@@ -297,7 +296,6 @@ func (r *CustomFieldResource) Create(ctx context.Context, req resource.CreateReq
 		"is_required":         plan.IsRequired.ValueBool(),
 		"is_searchable":       plan.IsSearchable.ValueBool(),
 		"is_search_range":     plan.IsSearchRange.ValueBool(),
-		"weight":              plan.Weight.ValueInt64(),
 		"is_active":           plan.IsActive.ValueBool(),
 		"is_view":             plan.IsView.ValueBool(),
 		"text_length":         plan.TextLength.ValueInt64(),
@@ -358,6 +356,11 @@ func (r *CustomFieldResource) Create(ctx context.Context, req resource.CreateReq
 
 	if !plan.FkEntity.IsNull() && !plan.FkEntity.IsUnknown() {
 		values["fk_entity"] = plan.FkEntity.ValueString()
+	}
+
+	// CiviCRM assigns the weight unless one is configured.
+	if !plan.Weight.IsNull() && !plan.Weight.IsUnknown() {
+		values["weight"] = plan.Weight.ValueInt64()
 	}
 
 	// Call API
@@ -445,7 +448,6 @@ func (r *CustomFieldResource) Update(ctx context.Context, req resource.UpdateReq
 		"is_required":         plan.IsRequired.ValueBool(),
 		"is_searchable":       plan.IsSearchable.ValueBool(),
 		"is_search_range":     plan.IsSearchRange.ValueBool(),
-		"weight":              plan.Weight.ValueInt64(),
 		"is_active":           plan.IsActive.ValueBool(),
 		"is_view":             plan.IsView.ValueBool(),
 		"text_length":         plan.TextLength.ValueInt64(),
@@ -526,6 +528,11 @@ func (r *CustomFieldResource) Update(ctx context.Context, req resource.UpdateReq
 		values["fk_entity"] = plan.FkEntity.ValueString()
 	} else {
 		values["fk_entity"] = nil
+	}
+
+	// CiviCRM assigns the weight unless one is configured.
+	if !plan.Weight.IsNull() && !plan.Weight.IsUnknown() {
+		values["weight"] = plan.Weight.ValueInt64()
 	}
 
 	// Call API

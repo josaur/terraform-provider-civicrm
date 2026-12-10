@@ -10,7 +10,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
@@ -114,10 +113,9 @@ func (r *CustomGroupResource) Schema(ctx context.Context, req resource.SchemaReq
 				Optional:    true,
 			},
 			"weight": schema.Int64Attribute{
-				Description: "The display order weight. Default: 1.",
+				Description: "The display order weight. CiviCRM assigns it if unset. It also renumbers neighbouring records, so a configured value can be moved or capped.",
 				Optional:    true,
 				Computed:    true,
-				Default:     int64default.StaticInt64(1),
 			},
 			"is_active": schema.BoolAttribute{
 				Description: "Whether the custom group is active. Default: true.",
@@ -210,7 +208,6 @@ func (r *CustomGroupResource) Create(ctx context.Context, req resource.CreateReq
 		"extends":              plan.Extends.ValueString(),
 		"style":                plan.Style.ValueString(),
 		"collapse_display":     plan.CollapseDisplay.ValueBool(),
-		"weight":               plan.Weight.ValueInt64(),
 		"is_active":            plan.IsActive.ValueBool(),
 		"is_multiple":          plan.IsMultiple.ValueBool(),
 		"collapse_adv_display": plan.CollapseAdvDisplay.ValueBool(),
@@ -254,6 +251,11 @@ func (r *CustomGroupResource) Create(ctx context.Context, req resource.CreateReq
 
 	if !plan.Icon.IsNull() && !plan.Icon.IsUnknown() {
 		values["icon"] = plan.Icon.ValueString()
+	}
+
+	// CiviCRM assigns the weight unless one is configured.
+	if !plan.Weight.IsNull() && !plan.Weight.IsUnknown() {
+		values["weight"] = plan.Weight.ValueInt64()
 	}
 
 	// Call API
@@ -342,7 +344,6 @@ func (r *CustomGroupResource) Update(ctx context.Context, req resource.UpdateReq
 		"extends":              plan.Extends.ValueString(),
 		"style":                plan.Style.ValueString(),
 		"collapse_display":     plan.CollapseDisplay.ValueBool(),
-		"weight":               plan.Weight.ValueInt64(),
 		"is_active":            plan.IsActive.ValueBool(),
 		"is_multiple":          plan.IsMultiple.ValueBool(),
 		"collapse_adv_display": plan.CollapseAdvDisplay.ValueBool(),
@@ -396,6 +397,11 @@ func (r *CustomGroupResource) Update(ctx context.Context, req resource.UpdateReq
 		values["icon"] = plan.Icon.ValueString()
 	} else {
 		values["icon"] = nil
+	}
+
+	// CiviCRM assigns the weight unless one is configured.
+	if !plan.Weight.IsNull() && !plan.Weight.IsUnknown() {
+		values["weight"] = plan.Weight.ValueInt64()
 	}
 
 	// Call API

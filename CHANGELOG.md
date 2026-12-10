@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **`civicrm_custom_group` / `civicrm_custom_field`**: `weight` no longer defaults to `1`. CiviCRM assigns it when unset, which previously caused "inconsistent result after apply" or a permanent diff (#14).
 - **`civicrm_search_display`**: `entity` displays no longer fail with "inconsistent result after apply" on newer CiviCRM versions, which add `data_mode`, `primaryKey` and `columns[].index` to the settings (#11).
 - **`civicrm_custom_field`**: `data_type` and `html_type` are now validated at plan time. An invalid `data_type` could leave a field without a database column on CiviCRM 6.6, breaking every view of the extended entity (#15). Values that older docs listed but CiviCRM no longer knows (`Multi-Select`, `AdvMulti-Select`, `Select State/Province`, `Select Country`, `EntityRef`) are now rejected.
 - **`civicrm_civirules_rule_action` / `civicrm_civirules_rule_condition`**: `action_params` and `condition_params` were encoded twice on CiviRules versions that serialize these fields themselves, failing with "inconsistent result after apply" and leaving unusable records. Affected records are repaired by the next apply.
