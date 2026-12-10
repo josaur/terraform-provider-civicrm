@@ -13,25 +13,81 @@ Templates are stored in the database, so no file access to the server is needed.
 
 A Mosaico template is used for CiviMail mailings. It is not a message template; use [`civicrm_message_template`](message_template.md) for those.
 
-## Creating the content
-
-CiviCRM stores `html`, `metadata` and `content` as given and does not generate the HTML. Build the template once in the Mosaico editor, then read the three values through the API:
-
-```shell
-cv api4 MosaicoTemplate.get +w 'title=Newsletter' +s title,base,html,metadata,content
-```
-
 ## Example Usage
 
 ```terraform
-# html, metadata and content are exported from a template built in the editor
-resource "civicrm_mosaico_template" "newsletter" {
-  title    = "Newsletter"
-  base     = "versafix-1"
-  html     = file("${path.module}/newsletter.html")
-  metadata = file("${path.module}/newsletter.metadata.json")
-  content  = file("${path.module}/newsletter.content.json")
+variable "civicrm_url" {
+  description = "Public URL of your CiviCRM, without trailing slash."
+  type        = string
+  default     = "https://civicrm.example.org"
 }
+
+# The three default.* files were exported from the Mosaico editor: a versafix-1
+# template with a logo block, a section title and a text block.
+resource "civicrm_mosaico_template" "default" {
+  title    = "Default"
+  base     = "versafix-1"
+  html     = replace(file("${path.module}/default.html"), "__CIVICRM_URL__", var.civicrm_url)
+  metadata = file("${path.module}/default.metadata.json")
+  content  = file("${path.module}/default.content.json")
+}
+```
+
+The files it reads are in [`examples/resources/civicrm_mosaico_template/`](https://github.com/josaur/terraform-provider-civicrm/tree/main/examples/resources/civicrm_mosaico_template). They are a working default that you can copy and adapt.
+
+## Payload format
+
+CiviCRM stores the three values as given. It does not generate `html` from `content`, so the two have to match: `html` is what gets sent, `content` is what the editor opens.
+
+### `metadata`
+
+```json
+{
+  "template": "ext/uk.co.vedaconsulting.mosaico/packages/mosaico/templates/versafix-1/template-versafix-1.html",
+  "name": "No name",
+  "created": 1796905720634,
+  "editorversion": "0.18.11",
+  "templateversion": "1.3.9",
+  "changed": 1796905740261
+}
+```
+
+`template` is the path of the base template, relative to the CiviCRM web root. Adjust it if your installation serves extensions from another directory. The other keys are written by the editor.
+
+### `content`
+
+The block structure of the editor. Shortened:
+
+```json
+{
+  "type": "template",
+  "titleText": "TITLE",
+  "preheaderVisible": true,
+  "preheaderBlock": { "type": "preheaderBlock", "...": "..." },
+  "mainBlocks": {
+    "type": "blocks",
+    "blocks": [
+      { "type": "logoBlock", "...": "..." },
+      { "type": "titleBlock2", "...": "..." },
+      { "type": "textBlock", "...": "..." }
+    ]
+  },
+  "theme": { "type": "theme", "...": "..." }
+}
+```
+
+Block types and their keys are defined by the base template.
+
+### `html`
+
+The complete HTML document exported by the editor. In the example, image URLs contain the placeholder `__CIVICRM_URL__`, which `replace()` fills in. `[unsubscribe_link]` and `[show_link]` are Mosaico placeholders for the unsubscribe and "view in browser" links.
+
+## Creating your own content
+
+Build the template once in the Mosaico editor, then read the three values through the API:
+
+```shell
+cv api4 MosaicoTemplate.get +w 'title=Newsletter' +s title,base,html,metadata,content
 ```
 
 ## Argument Reference

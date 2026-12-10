@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`civicrm_civirules_rule`**: `trigger_params` now accepts JSON as documented. PHP-serialized strings keep working. The data source returns JSON.
 
 ### Added
+- **`civicrm_mosaico_template`**: tested default payload (exported from the Mosaico editor) as example and documentation of the format.
 - **`civicrm_group`**: `saved_search_id` to manage smart groups. Also exported by the data source.
 - **`data.civicrm_option_group`**: look up an option group by name.
 - **`civicrm_eck_entity_type`** and **`civicrm_eck_subtype`**: manage entity types of the Entity Construction Kit extension (#16).
