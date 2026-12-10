@@ -189,6 +189,7 @@ func (p *CiviCRMProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewOptionValueResource,
 		NewEckEntityTypeResource,
 		NewEckSubtypeResource,
+		NewCiviOfficeDocumentEditorResource,
 		NewMessageTemplateResource,
 		NewSavedSearchResource,
 		NewSearchDisplayResource,
@@ -217,6 +218,7 @@ func (p *CiviCRMProvider) DataSources(ctx context.Context) []func() datasource.D
 		NewMessageTemplateDataSource,
 		NewSearchDisplayDataSource,
 		NewNavigationDataSource,
+		NewCiviOfficeDocumentEditorDataSource,
 		// END GENERATED DATASOURCES
 	}
 }
