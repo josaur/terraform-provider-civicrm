@@ -260,6 +260,13 @@ resource "civicrm_search_display" "batch" {
 					checkSearchDisplaySettingsIsObject(t, "civicrm_search_display.entity", []string{"id"}),
 				),
 			},
+			// CiviCRM adds its own keys to entity settings; importing must not
+			// surface them.
+			{
+				ResourceName:      "civicrm_search_display.entity",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
 		},
 	})
 }

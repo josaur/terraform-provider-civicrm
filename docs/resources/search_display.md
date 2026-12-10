@@ -151,6 +151,8 @@ resource "civicrm_search_display" "batch_example" {
   some display types (`batch` and `entity`); this attribute strips `spec` back out when reading
   state so `plan` stays clean, while `spec` remains fully present in CiviCRM itself for
   SearchKit's own use.
+  Newer CiviCRM versions (observed on 6.20) also add `data_mode`, `primaryKey` and
+  `columns[].index` to `entity` displays. These are ignored unless you set them yourself.
 - `acl_bypass` (Boolean, Optional) Whether this display bypasses ACL permission checks. Default: `false`.
 - `is_autocomplete_default` (Boolean, Optional) Whether this is the default autocomplete
   display for its saved search's entity. Default: `false`.
