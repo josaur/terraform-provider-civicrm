@@ -88,7 +88,7 @@ Once published, users can reference the provider in their Terraform configuratio
 terraform {
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "~> 0.1.0"
     }
   }

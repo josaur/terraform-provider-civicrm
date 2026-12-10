@@ -1,7 +1,7 @@
 # Terraform Provider for CiviCRM
 
-[![Build](https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/actions/workflows/build.yml/badge.svg)](https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/actions/workflows/build.yml)
-[![Release](https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/actions/workflows/release.yml/badge.svg)](https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/actions/workflows/release.yml)
+[![Build](https://github.com/josaur/terraform-provider-civicrm/actions/workflows/build.yml/badge.svg)](https://github.com/josaur/terraform-provider-civicrm/actions/workflows/build.yml)
+[![Release](https://github.com/josaur/terraform-provider-civicrm/actions/workflows/release.yml/badge.svg)](https://github.com/josaur/terraform-provider-civicrm/actions/workflows/release.yml)
 
 A Terraform provider for managing CiviCRM access control resources via API v4.
 
@@ -11,7 +11,7 @@ A Terraform provider for managing CiviCRM access control resources via API v4.
 terraform {
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "~> 0.1"
     }
   }
@@ -73,15 +73,15 @@ This provider is distributed via **GitHub releases** and does not require regist
 
 #### How It Works
 
-When you specify a provider source like `Caritas-Deutschland-Digitallabor/civicrm`, Terraform interprets this as:
+When you specify a provider source like `josaur/civicrm`, Terraform interprets this as:
 
 1. **Hostname**: `registry.terraform.io` (default when not specified)
-2. **Namespace**: `Caritas-Deutschland-Digitallabor`
+2. **Namespace**: `josaur`
 3. **Type**: `civicrm`
 
 However, since this provider is not published to the official Terraform Registry, Terraform falls back to looking for releases directly from the GitHub repository at:
 ```
-https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases
+https://github.com/josaur/terraform-provider-civicrm/releases
 ```
 
 Terraform automatically:
@@ -99,7 +99,7 @@ To use this provider in your Terraform configuration, specify it in your `requir
 terraform {
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "~> 0.1"
     }
   }
@@ -134,7 +134,7 @@ terraform {
   
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "~> 0.1"
     }
   }
@@ -214,8 +214,8 @@ If you need to build the provider from source (for development or custom modific
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform.git
-cd civicrm-terraform
+git clone https://github.com/josaur/terraform-provider-civicrm.git
+cd terraform-provider-civicrm
 ```
 
 2. Build the provider:
@@ -227,11 +227,11 @@ go build -o terraform-provider-civicrm
 3. Install for local development:
 ```bash
 # Linux/Mac
-mkdir -p ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/0.1.0/$(go env GOOS)_$(go env GOARCH)
-cp terraform-provider-civicrm ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/0.1.0/$(go env GOOS)_$(go env GOARCH)/
+mkdir -p ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/0.1.0/$(go env GOOS)_$(go env GOARCH)
+cp terraform-provider-civicrm ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/0.1.0/$(go env GOOS)_$(go env GOARCH)/
 
 # Windows (PowerShell)
-$installDir = "$env:APPDATA\terraform.d\plugins\registry.terraform.io\Caritas-Deutschland-Digitallabor\civicrm\0.1.0\windows_amd64"
+$installDir = "$env:APPDATA\terraform.d\plugins\registry.terraform.io\josaur\civicrm\0.1.0\windows_amd64"
 New-Item -ItemType Directory -Force -Path $installDir
 Copy-Item terraform-provider-civicrm.exe $installDir
 ```
@@ -242,15 +242,15 @@ This provider is distributed through **GitHub Releases** and is designed to work
 
 ### Understanding the Distribution Model
 
-When you reference a provider with the source `Caritas-Deutschland-Digitallabor/civicrm`, Terraform uses its **implicit provider installation** mechanism:
+When you reference a provider with the source `josaur/civicrm`, Terraform uses its **implicit provider installation** mechanism:
 
 1. **Provider Source Format**: `<NAMESPACE>/<TYPE>`
-   - In this case: `Caritas-Deutschland-Digitallabor/civicrm`
+   - In this case: `josaur/civicrm`
    - No hostname means it defaults to `registry.terraform.io`
 
 2. **GitHub Repository Discovery**:
    - Terraform recognizes organization names from GitHub
-   - It looks for releases at: `https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases`
+   - It looks for releases at: `https://github.com/josaur/terraform-provider-civicrm/releases`
    - The repository name typically follows the pattern `terraform-provider-<TYPE>` but Terraform can also find repos named differently
 
 3. **Release Requirements**:
@@ -328,11 +328,11 @@ If Terraform can't find the provider:
 
 ```
 Error: Failed to query available provider packages
-│ Could not retrieve the list of available versions for provider Caritas-Deutschland-Digitallabor/civicrm
+│ Could not retrieve the list of available versions for provider josaur/civicrm
 ```
 
 **Solutions**:
-1. Verify a release exists: https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases
+1. Verify a release exists: https://github.com/josaur/terraform-provider-civicrm/releases
 2. Check that the release is not a draft
 3. Ensure the release is tagged with `v` prefix (e.g., `v0.1.0`)
 4. Verify you have internet access to GitHub
@@ -343,7 +343,7 @@ If checksum verification fails:
 
 ```
 Error: Failed to install provider
-│ Error while installing Caritas-Deutschland-Digitallabor/civicrm: checksum mismatch
+│ Error while installing josaur/civicrm: checksum mismatch
 ```
 
 **Solutions**:
@@ -369,12 +369,12 @@ For environments without internet access, you can manually install the provider:
 3. **Place** the binary in the plugin directory:
    ```bash
    # Linux/macOS
-   mkdir -p ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/<VERSION>/<OS>_<ARCH>/
-   cp terraform-provider-civicrm_v<VERSION> ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/<VERSION>/<OS>_<ARCH>/
+   mkdir -p ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/<VERSION>/<OS>_<ARCH>/
+   cp terraform-provider-civicrm_v<VERSION> ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/<VERSION>/<OS>_<ARCH>/
    
    # Example for Linux AMD64, version 0.1.0:
-   mkdir -p ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/0.1.0/linux_amd64/
-   cp terraform-provider-civicrm_v0.1.0 ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/0.1.0/linux_amd64/
+   mkdir -p ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/0.1.0/linux_amd64/
+   cp terraform-provider-civicrm_v0.1.0 ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/0.1.0/linux_amd64/
    ```
 
 4. **Run** `terraform init` - it will use the local binary

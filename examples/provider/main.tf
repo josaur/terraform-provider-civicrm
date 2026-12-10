@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "~> 0.1"
     }
   }

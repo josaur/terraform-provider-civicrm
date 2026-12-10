@@ -1,4 +1,4 @@
-module github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform
+module github.com/josaur/terraform-provider-civicrm
 
 go 1.25.8
 

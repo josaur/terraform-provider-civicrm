@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/internal/provider"
+	"github.com/josaur/terraform-provider-civicrm/internal/provider"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 

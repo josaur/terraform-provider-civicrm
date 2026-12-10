@@ -34,8 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CHANGELOG.md for tracking releases
 
 ### Changed
-- Updated module path from `github.com/example/terraform-provider-civicrm` to `github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform`
-- Updated provider source from `registry.terraform.io/example/civicrm` to `Caritas-Deutschland-Digitallabor/civicrm`
+- Updated module path from `github.com/example/terraform-provider-civicrm` to `github.com/josaur/terraform-provider-civicrm`
+- Updated provider source from `registry.terraform.io/example/civicrm` to `josaur/civicrm`
 - Improved README with clear instructions for using the provider from GitHub releases
 - Updated all examples to use the correct provider source
 - **`civicrm_acl`**: `priority` is now a read-only computed attribute. CiviCRM manages ACL priorities via an internal weight system that cannot be controlled through the API — any value sent was silently ignored and a new value assigned, causing "inconsistent result after apply" errors on update. Remove `priority = ...` from existing `civicrm_acl` resource blocks before upgrading.
@@ -52,4 +52,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions workflow for automated releases
 - GoReleaser configuration for multi-platform builds
 
-[Unreleased]: https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/compare/main...HEAD
+[Unreleased]: https://github.com/josaur/terraform-provider-civicrm/compare/main...HEAD

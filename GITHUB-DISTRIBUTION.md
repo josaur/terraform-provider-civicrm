@@ -19,7 +19,7 @@ Simply add to your Terraform configuration:
 terraform {
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "~> 0.1"
     }
   }
@@ -30,10 +30,10 @@ Run `terraform init` - Terraform automatically downloads from GitHub releases.
 
 ### Provider Source Format
 
-`Caritas-Deutschland-Digitallabor/civicrm` means:
-- **Namespace**: `Caritas-Deutschland-Digitallabor` (GitHub organization)
+`josaur/civicrm` means:
+- **Namespace**: `josaur` (GitHub organization)
 - **Type**: `civicrm` (provider name)
-- **Repository**: `https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform`
+- **Repository**: `https://github.com/josaur/terraform-provider-civicrm`
 
 ### What Happens During `terraform init`
 
@@ -87,7 +87,7 @@ Each release must include:
 ## Troubleshooting
 
 ### Provider not found
-- Check: https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases
+- Check: https://github.com/josaur/terraform-provider-civicrm/releases
 - Ensure at least one release exists
 - Verify internet access to GitHub
 
@@ -102,7 +102,7 @@ terraform init
 1. Download ZIP from releases
 2. Extract to plugin directory:
    ```bash
-   ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/<VERSION>/<OS>_<ARCH>/
+   ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/<VERSION>/<OS>_<ARCH>/
    ```
 3. Run `terraform init`
 
@@ -111,7 +111,7 @@ terraform init
 - **Full Documentation**: See [README.md](README.md)
 - **Usage Guide**: See [USAGE.md](USAGE.md)
 - **Publishing Guide**: See [PUBLISHING.md](PUBLISHING.md)
-- **GitHub Releases**: https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases
+- **GitHub Releases**: https://github.com/josaur/terraform-provider-civicrm/releases
 
 ## Technical Details
 

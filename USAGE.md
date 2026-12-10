@@ -10,9 +10,9 @@ The provider is automatically downloaded from **GitHub releases** (not the offic
 
 This provider uses Terraform's **implicit provider installation** mechanism:
 
-- When you specify `source = "Caritas-Deutschland-Digitallabor/civicrm"`, Terraform automatically discovers and downloads the provider from GitHub
+- When you specify `source = "josaur/civicrm"`, Terraform automatically discovers and downloads the provider from GitHub
 - No registry.terraform.io registration needed
-- Binaries are fetched directly from: https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases
+- Binaries are fetched directly from: https://github.com/josaur/terraform-provider-civicrm/releases
 - Terraform verifies checksums and signatures automatically
 
 This is a standard distribution method for Terraform providers and works exactly like providers from the official registry from the user's perspective.
@@ -29,7 +29,7 @@ terraform {
   
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "~> 0.1"
     }
   }
@@ -170,7 +170,7 @@ terraform {
   
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "~> 0.1"
     }
   }
@@ -286,7 +286,7 @@ For production use, pin to a specific version:
 terraform {
   required_providers {
     civicrm = {
-      source  = "Caritas-Deutschland-Digitallabor/civicrm"
+      source  = "josaur/civicrm"
       version = "0.1.0"  # Exact version
     }
   }
@@ -311,7 +311,7 @@ This provider is distributed via GitHub releases, not the official Terraform Reg
 
 ```
 Error: Failed to query available provider packages
-Could not retrieve the list of available versions for provider Caritas-Deutschland-Digitallabor/civicrm
+Could not retrieve the list of available versions for provider josaur/civicrm
 ```
 
 **Causes and Solutions**:
@@ -322,7 +322,7 @@ Could not retrieve the list of available versions for provider Caritas-Deutschla
    - For air-gapped environments, see "Air-Gapped Installation" below
 
 2. **No releases published yet**
-   - Check [GitHub releases](https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases)
+   - Check [GitHub releases](https://github.com/josaur/terraform-provider-civicrm/releases)
    - Ensure at least one release is published and not in draft state
 
 3. **Version constraint too restrictive**
@@ -353,7 +353,7 @@ For environments without internet access:
 
 1. **Download on a machine with internet**:
    ```bash
-   # Go to: https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases
+   # Go to: https://github.com/josaur/terraform-provider-civicrm/releases
    # Download the appropriate file for your platform, e.g.:
    # - terraform-provider-civicrm_0.1.0_linux_amd64.zip
    # - terraform-provider-civicrm_0.1.0_SHA256SUMS
@@ -367,13 +367,13 @@ For environments without internet access:
    unzip terraform-provider-civicrm_0.1.0_linux_amd64.zip
    
    # Create plugin directory
-   mkdir -p ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/0.1.0/linux_amd64/
+   mkdir -p ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/0.1.0/linux_amd64/
    
    # Move binary (note: binary name includes version)
-   mv terraform-provider-civicrm_v0.1.0 ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/0.1.0/linux_amd64/
+   mv terraform-provider-civicrm_v0.1.0 ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/0.1.0/linux_amd64/
    
    # Make executable
-   chmod +x ~/.terraform.d/plugins/registry.terraform.io/Caritas-Deutschland-Digitallabor/civicrm/0.1.0/linux_amd64/terraform-provider-civicrm_v0.1.0
+   chmod +x ~/.terraform.d/plugins/registry.terraform.io/josaur/civicrm/0.1.0/linux_amd64/terraform-provider-civicrm_v0.1.0
    ```
 
 4. **Run terraform init** - it will detect and use the local binary
@@ -382,7 +382,7 @@ For Windows (PowerShell):
 ```powershell
 # Extract and move
 Expand-Archive terraform-provider-civicrm_0.1.0_windows_amd64.zip
-$pluginDir = "$env:APPDATA\terraform.d\plugins\registry.terraform.io\Caritas-Deutschland-Digitallabor\civicrm\0.1.0\windows_amd64"
+$pluginDir = "$env:APPDATA\terraform.d\plugins\registry.terraform.io\josaur\civicrm\0.1.0\windows_amd64"
 New-Item -ItemType Directory -Force -Path $pluginDir
 Move-Item terraform-provider-civicrm_v0.1.0.exe $pluginDir
 ```
@@ -400,13 +400,13 @@ If you get authentication errors:
 
 If you get an error about your platform not being supported:
 
-1. Check the [releases](https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/releases) for available platforms
+1. Check the [releases](https://github.com/josaur/terraform-provider-civicrm/releases) for available platforms
 2. You may need to build the provider from source (see main README.md)
 
 ## Getting Help
 
 - **Documentation**: See the main [README.md](README.md) for complete resource documentation
-- **Issues**: Report bugs or request features on [GitHub Issues](https://github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/issues)
+- **Issues**: Report bugs or request features on [GitHub Issues](https://github.com/josaur/terraform-provider-civicrm/issues)
 - **Examples**: Check the [examples/](examples/) directory for more usage examples
 
 ## Security Best Practices
