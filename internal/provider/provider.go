@@ -187,6 +187,8 @@ func (p *CiviCRMProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewActivityTypeResource,
 		NewOptionGroupResource,
 		NewOptionValueResource,
+		NewEckEntityTypeResource,
+		NewEckSubtypeResource,
 		NewMessageTemplateResource,
 		NewSavedSearchResource,
 		NewSearchDisplayResource,
