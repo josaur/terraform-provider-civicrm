@@ -160,10 +160,11 @@ jobs:
         if: always()
         run: docker compose down -v
 
-  # Build for multiple platforms — only runs after acceptance tests pass
+  # Build for multiple platforms — only on main, after acceptance tests pass
   build-matrix:
     name: Build (${{ matrix.os }}-${{ matrix.arch }})
     needs: [build, acceptance-tests]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
