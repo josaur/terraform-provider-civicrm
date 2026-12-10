@@ -9,6 +9,7 @@ import (
 // TestAccCiviRulesRuleActionResource tests attaching an action to a rule.
 // action_id 1 is assumed to exist in the test CiviCRM instance.
 func TestAccCiviRulesRuleActionResource(t *testing.T) {
+	requireExtension(t, "org.civicoop.civirules")
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,

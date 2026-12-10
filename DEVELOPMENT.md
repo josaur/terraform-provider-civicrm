@@ -115,6 +115,14 @@ TF_ACC=1 go test -v ./internal/provider/... -run TestAccPriceSetResource -timeou
 
 Tests require `TF_ACC=1` and a live CiviCRM instance. Without `TF_ACC=1`, `go test ./...` runs normally and skips all acceptance tests.
 
+CI runs the suite against CiviCRM 6.6 and 6.20.1. To start another version locally, set `CIVICRM_VERSION` (default `6.6`):
+
+```bash
+CIVICRM_VERSION=6.20.1 docker compose up -d
+```
+
+Tests that need an extension call `requireExtension(t, "<extension key>")`, which skips them when it is not installed.
+
 ### Orphaned test data
 
 If a test run is interrupted before the destroy step, CiviCRM may retain test data. All test resources use the prefix `tf_acc_` for easy identification. `CustomGroup` also uses a predictable `table_name` (`civicrm_value_tf_acc_cg`) because CiviCRM's delete logic fails if `table_name` is null.

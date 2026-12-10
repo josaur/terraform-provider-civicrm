@@ -9,6 +9,7 @@ import (
 // TestAccCiviRulesRuleConditionResource tests attaching a condition to a rule.
 // condition_id 1 is assumed to exist in the test CiviCRM instance.
 func TestAccCiviRulesRuleConditionResource(t *testing.T) {
+	requireExtension(t, "org.civicoop.civirules")
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,

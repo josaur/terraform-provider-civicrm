@@ -26,6 +26,25 @@ func testAccPreCheck(t *testing.T) {
 	}
 }
 
+// requireExtension skips an acceptance test unless the CiviCRM extension with
+// the given key is installed. Without TF_ACC it does nothing and leaves the
+// skipping to resource.Test.
+func requireExtension(t *testing.T, key string) {
+	t.Helper()
+	if os.Getenv(resource.EnvTfAcc) == "" {
+		return
+	}
+	testAccPreCheck(t)
+	found, err := newTestClient(t).Get("Extension",
+		[][]any{{"key", "=", key}, {"status", "=", "installed"}}, []string{"key"})
+	if err != nil {
+		t.Fatalf("could not check for extension %s: %s", key, err)
+	}
+	if len(found) == 0 {
+		t.Skipf("CiviCRM extension %s is not installed", key)
+	}
+}
+
 func providerConfig() string {
 	return `provider "civicrm" {}`
 }

@@ -62,6 +62,7 @@ func corruptCiviRulesParams(t *testing.T, entity, ruleName, field string) {
 }
 
 func TestAccCiviRulesRuleResource_triggerParams(t *testing.T) {
+	requireExtension(t, "org.civicoop.civirules")
 	config := func(params string) string {
 		return providerConfig() + `
 resource "civicrm_civirules_trigger" "tp" {
