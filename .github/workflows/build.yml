@@ -137,6 +137,9 @@ jobs:
               "$key@https://github.com/systopia/$key/releases/download/$version/$key-$version.zip"
             docker compose exec -T civi cv en "$key"
           done
+          docker compose exec -T civi cv dl \
+            "org.civicrm.contactlayout@https://lab.civicrm.org/extensions/contactlayout/-/archive/3.1.1/contactlayout-3.1.1.zip"
+          docker compose exec -T civi cv en org.civicrm.contactlayout
 
       # cv runs as root; the web server must be able to write what it created.
       - name: Fix ownership after installing extensions
