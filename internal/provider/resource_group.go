@@ -55,6 +55,15 @@ func convertGroupTypeIDsToNames(ids []string) []string {
 	return names
 }
 
+// savedSearchIDValue reads Group.saved_search_id, which is null for groups
+// that are not smart groups.
+func savedSearchIDValue(group map[string]any) types.Int64 {
+	if id, ok := GetInt64(group, "saved_search_id"); ok {
+		return types.Int64Value(id)
+	}
+	return types.Int64Null()
+}
+
 type GroupResource struct {
 	client *Client
 }
@@ -72,6 +81,7 @@ type GroupResourceModel struct {
 	FrontendTitle       types.String `tfsdk:"frontend_title"`
 	FrontendDescription types.String `tfsdk:"frontend_description"`
 	Parents             types.List   `tfsdk:"parents"`
+	SavedSearchID       types.Int64  `tfsdk:"saved_search_id"`
 }
 
 func NewGroupResource() resource.Resource {
@@ -149,6 +159,15 @@ func (r *GroupResource) Schema(ctx context.Context, req resource.SchemaRequest, 
 				Optional:    true,
 				ElementType: types.Int64Type,
 			},
+			"saved_search_id": schema.Int64Attribute{
+				Description: "ID of the saved search that defines the members of a smart group. " +
+					"If not set, an existing link is left unchanged.",
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.Int64{
+					int64planmodifier.UseStateForUnknown(),
+				},
+			},
 		},
 	}
 }
@@ -224,6 +243,10 @@ func (r *GroupResource) Create(ctx context.Context, req resource.CreateRequest, 
 			return
 		}
 		values["parents"] = parents
+	}
+
+	if !plan.SavedSearchID.IsNull() && !plan.SavedSearchID.IsUnknown() {
+		values["saved_search_id"] = plan.SavedSearchID.ValueInt64()
 	}
 
 	// Call API
@@ -331,6 +354,8 @@ func (r *GroupResource) Create(ctx context.Context, req resource.CreateRequest, 
 			}
 		}
 	}
+
+	plan.SavedSearchID = savedSearchIDValue(result)
 
 	tflog.Debug(ctx, "Created group", map[string]any{
 		"id": plan.ID.ValueInt64(),
@@ -443,6 +468,8 @@ func (r *GroupResource) Read(ctx context.Context, req resource.ReadRequest, resp
 		}
 	}
 
+	state.SavedSearchID = savedSearchIDValue(result)
+
 	diags = resp.State.Set(ctx, state)
 	resp.Diagnostics.Append(diags...)
 }
@@ -515,6 +542,10 @@ func (r *GroupResource) Update(ctx context.Context, req resource.UpdateRequest, 
 		values["parents"] = parents
 	} else {
 		values["parents"] = nil
+	}
+
+	if !plan.SavedSearchID.IsNull() && !plan.SavedSearchID.IsUnknown() {
+		values["saved_search_id"] = plan.SavedSearchID.ValueInt64()
 	}
 
 	// Call API
@@ -619,6 +650,8 @@ func (r *GroupResource) Update(ctx context.Context, req resource.UpdateRequest, 
 			}
 		}
 	}
+
+	plan.SavedSearchID = savedSearchIDValue(result)
 
 	tflog.Debug(ctx, "Updated group", map[string]any{
 		"id": plan.ID.ValueInt64(),
