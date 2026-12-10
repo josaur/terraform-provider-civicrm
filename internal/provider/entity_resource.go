@@ -71,6 +71,10 @@ type entitySpec struct {
 	entity      string // APIv4 entity
 	description string
 	fields      []entityField
+	// failsAfterSaving names the fields that identify a new record, for
+	// entities whose create and update actions save the record and then fail.
+	// Such a failure is ignored if the record was saved as requested.
+	failsAfterSaving []string
 }
 
 type entityResource struct {
@@ -416,14 +420,9 @@ func (r *entityResource) Create(ctx context.Context, req resource.CreateRequest,
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	created, err := r.client.Create(r.spec.entity, values)
+	id, err := r.create(values)
 	if err != nil {
 		resp.Diagnostics.AddError("Error creating "+r.spec.entity, err.Error())
-		return
-	}
-	id, ok := GetInt64(created, "id")
-	if !ok {
-		resp.Diagnostics.AddError("Error creating "+r.spec.entity, "The API returned no ID.")
 		return
 	}
 	r.refresh(ctx, id, req.Plan.Raw, &resp.State, &resp.Diagnostics)
@@ -455,7 +454,7 @@ func (r *entityResource) Update(ctx context.Context, req resource.UpdateRequest,
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	if _, err := r.client.Update(r.spec.entity, id.ValueInt64(), values); err != nil {
+	if err := r.update(id.ValueInt64(), values); err != nil {
 		resp.Diagnostics.AddError("Error updating "+r.spec.entity, err.Error())
 		return
 	}
