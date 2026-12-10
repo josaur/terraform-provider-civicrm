@@ -137,6 +137,9 @@ jobs:
               "$key@https://github.com/systopia/$key/releases/download/$version/$key-$version.zip"
             docker compose exec -T civi cv en "$key"
           done
+          docker compose exec -T civi cv dl \
+            "uk.co.vedaconsulting.mosaico@https://lab.civicrm.org/extensions/mosaico/-/archive/3.15.0/mosaico-3.15.0.zip"
+          docker compose exec -T civi cv en uk.co.vedaconsulting.mosaico
 
       # cv runs as root; the web server must be able to write what it created.
       - name: Fix ownership after installing extensions
