@@ -140,6 +140,7 @@ jobs:
           docker compose exec -T civi cv dl \
             "uk.co.vedaconsulting.mosaico@https://lab.civicrm.org/extensions/mosaico/-/archive/3.15.0/mosaico-3.15.0.zip"
           docker compose exec -T civi cv en uk.co.vedaconsulting.mosaico
+          docker compose exec -T civi cv dl \
             "org.civicrm.contactlayout@https://lab.civicrm.org/extensions/contactlayout/-/archive/3.1.1/contactlayout-3.1.1.zip"
           docker compose exec -T civi cv en org.civicrm.contactlayout
 
