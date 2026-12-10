@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`civicrm_civirules_rule`**: `trigger_params` now accepts JSON as documented. PHP-serialized strings keep working. The data source returns JSON.
 
 ### Added
+- **`data.civicrm_option_group`**: look up an option group by name.
 - Documentation for publishing and using the provider
 - PUBLISHING.md with detailed instructions for maintainers
 - terraform-registry-manifest.json for Terraform Registry compatibility
