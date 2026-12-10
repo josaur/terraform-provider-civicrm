@@ -6,9 +6,9 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/josaur/terraform-provider-civicrm/internal/provider"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
+	"github.com/josaur/terraform-provider-civicrm/internal/provider"
 )
 
 func TestAccFinancialType(t *testing.T) {
