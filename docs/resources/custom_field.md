@@ -81,8 +81,8 @@ The following arguments are supported:
 ### Required
 
 - `custom_group_id` (Number) The ID of the custom group this field belongs to.
-- `data_type` (String) The data type. Options: `String`, `Int`, `Float`, `Money`, `Memo`, `Date`, `Boolean`, `StateProvince`, `Country`, `File`, `Link`, `ContactReference`, `EntityReference`.
-- `html_type` (String) The HTML input type. Options: `Text`, `TextArea`, `Select`, `Multi-Select`, `AdvMulti-Select`, `Radio`, `CheckBox`, `Select Date`, `Select State/Province`, `Select Country`, `File`, `Link`, `RichTextEditor`, `Autocomplete-Select`, `EntityRef`.
+- `data_type` (String) The data type. Options: `String`, `Int`, `Float`, `Money`, `Memo`, `Date`, `Boolean`, `StateProvince`, `Country`, `Currency`, `File`, `Link`, `ContactReference`, `EntityReference`. `Currency` is not available on older CiviCRM versions such as 6.6. There is no `Timestamp` type; use `Date` for date and time fields.
+- `html_type` (String) The HTML input type. Options: `Text`, `TextArea`, `Select`, `Toggle`, `Radio`, `CheckBox`, `Select Date`, `File`, `RichTextEditor`, `Autocomplete-Select`, `Link`, `Hidden`. `Toggle` is not available on older CiviCRM versions such as 6.6. Which types are allowed depends on `data_type`.
 - `label` (String) The display label of the custom field.
 - `name` (String) The machine name of the custom field (must be unique within the group).
 

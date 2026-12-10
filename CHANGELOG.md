@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **`civicrm_custom_field`**: `data_type` and `html_type` are now validated at plan time. An invalid `data_type` could leave a field without a database column on CiviCRM 6.6, breaking every view of the extended entity (#15). Values that older docs listed but CiviCRM no longer knows (`Multi-Select`, `AdvMulti-Select`, `Select State/Province`, `Select Country`, `EntityRef`) are now rejected.
+
 ### Added
 - Documentation for publishing and using the provider
 - PUBLISHING.md with detailed instructions for maintainers
