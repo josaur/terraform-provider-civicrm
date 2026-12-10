@@ -15,7 +15,7 @@ services:
 
   civi:
     hostname: civi
-    image: civicrm/civicrm:6.6
+    image: civicrm/civicrm:${CIVICRM_VERSION:-6.6}
     ports:
       - 8760:80 # CiviCRM will be available on port 8760.
     restart: unless-stopped

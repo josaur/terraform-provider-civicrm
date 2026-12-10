@@ -40,8 +40,15 @@ jobs:
         run: go test -v ./...
 
   acceptance-tests:
-    name: Acceptance Tests
+    name: Acceptance Tests (CiviCRM ${{ matrix.civicrm }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        civicrm: ['6.6', '6.20.1']
+    env:
+      # Read by docker-compose.yaml.
+      CIVICRM_VERSION: ${{ matrix.civicrm }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -117,6 +124,25 @@ jobs:
             search_kit \
             sequentialcreditnotes \
             standaloneusers
+
+      # These extensions need a newer CiviCRM than 6.6. Tests that depend on
+      # them are skipped when they are not installed.
+      - name: Install extensions for newer CiviCRM
+        if: matrix.civicrm != '6.6'
+        run: |
+          for ext in de.systopia.eck@1.2.1 de.systopia.civioffice@2.1.0; do
+            key=${ext%@*}
+            version=${ext#*@}
+            docker compose exec -T civi cv dl \
+              "$key@https://github.com/systopia/$key/releases/download/$version/$key-$version.zip"
+            docker compose exec -T civi cv en "$key"
+          done
+
+      # cv runs as root; the web server must be able to write what it created.
+      - name: Fix ownership after installing extensions
+        run: |
+          docker compose exec -T civi chown -R www-data:www-data \
+            /var/www/html/private /var/www/html/public /var/www/html/ext
 
       - name: Create API key for admin user
         id: apikey

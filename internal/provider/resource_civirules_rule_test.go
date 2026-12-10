@@ -7,6 +7,7 @@ import (
 )
 
 func TestAccCiviRulesRuleResource(t *testing.T) {
+	requireExtension(t, "org.civicoop.civirules")
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
