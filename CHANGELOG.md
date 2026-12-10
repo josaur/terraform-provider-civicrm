@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **`civicrm_search_display`**: `entity` displays no longer fail with "inconsistent result after apply" on newer CiviCRM versions, which add `data_mode`, `primaryKey` and `columns[].index` to the settings (#11).
+
 ### Added
 - Documentation for publishing and using the provider
 - PUBLISHING.md with detailed instructions for maintainers

@@ -3,6 +3,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	"maps"
 	"strconv"
 
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
@@ -91,6 +92,59 @@ func stripColumnSpecs(settings any) any {
 	}
 	objCopy["columns"] = cleaned
 	return objCopy
+}
+
+// stripEntityDefaults removes the keys newer CiviCRM versions (observed on
+// 6.20) add to the settings of "entity" displays: data_mode, primaryKey and
+// columns[].index. Each is removed only if prior, the planned or previous
+// settings JSON, does not contain it, so a configured value is kept and its
+// drift stays visible. With an empty prior (import) all of them are removed.
+func stripEntityDefaults(settings any, prior string) any {
+	obj, ok := settings.(map[string]any)
+	if !ok {
+		return settings
+	}
+
+	var priorObj map[string]any
+	if decoded, err := decodeJSONAttribute(prior); err == nil {
+		priorObj, _ = decoded.(map[string]any)
+	}
+
+	cleaned := maps.Clone(obj)
+	for _, key := range []string{"data_mode", "primaryKey"} {
+		if _, configured := priorObj[key]; !configured {
+			delete(cleaned, key)
+		}
+	}
+
+	columns, ok := cleaned["columns"].([]any)
+	if !ok || anyColumnHasKey(priorObj, "index") {
+		return cleaned
+	}
+	cleanedColumns := make([]any, len(columns))
+	for i, raw := range columns {
+		if column, ok := raw.(map[string]any); ok {
+			column = maps.Clone(column)
+			delete(column, "index")
+			cleanedColumns[i] = column
+		} else {
+			cleanedColumns[i] = raw
+		}
+	}
+	cleaned["columns"] = cleanedColumns
+	return cleaned
+}
+
+func anyColumnHasKey(settings map[string]any, key string) bool {
+	columns, _ := settings["columns"].([]any)
+	for _, raw := range columns {
+		if column, ok := raw.(map[string]any); ok {
+			if _, found := column[key]; found {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 type SearchDisplayResource struct {
@@ -431,7 +485,12 @@ func (r *SearchDisplayResource) mapResultToState(result map[string]any, model *S
 	}
 
 	if raw, ok := result["settings"]; ok && raw != nil {
-		encoded, err := encodeJSONAttribute(stripColumnSpecs(raw))
+		settings := stripColumnSpecs(raw)
+		if model.Type.ValueString() == "entity" {
+			// model.Settings still holds the planned or previous value here.
+			settings = stripEntityDefaults(settings, model.Settings.ValueString())
+		}
+		encoded, err := encodeJSONAttribute(settings)
 		if err == nil && encoded != "" && encoded != "null" {
 			model.Settings = jsontypes.NewNormalizedValue(encoded)
 		} else {
