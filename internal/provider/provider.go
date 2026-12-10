@@ -195,6 +195,7 @@ func (p *CiviCRMProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewDedupeRuleGroupResource,
 		NewDedupeRuleResource,
 		NewScheduledReminderResource,
+		NewContactLayoutResource,
 		NewEckEntityTypeResource,
 		NewEckSubtypeResource,
 		NewMosaicoTemplateResource,
