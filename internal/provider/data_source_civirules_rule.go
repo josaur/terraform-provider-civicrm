@@ -122,6 +122,10 @@ func (d *CiviRulesRuleDataSource) Read(ctx context.Context, req datasource.ReadR
 		config.TriggerID = types.Int64Value(v)
 	}
 	if v, ok := GetString(result, "trigger_params"); ok && v != "" {
+		// Return JSON, matching the resource; fall back to the raw value.
+		if encoded, ok, err := civiRulesParamsJSON(v); err == nil && ok {
+			v = encoded
+		}
 		config.TriggerParams = types.StringValue(v)
 	} else {
 		config.TriggerParams = types.StringNull()

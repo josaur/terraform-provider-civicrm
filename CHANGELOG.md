@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **`civicrm_civirules_rule_action` / `civicrm_civirules_rule_condition`**: `action_params` and `condition_params` were encoded twice on CiviRules versions that serialize these fields themselves, failing with "inconsistent result after apply" and leaving unusable records. Affected records are repaired by the next apply.
+- **`civicrm_civirules_rule`**: `trigger_params` now accepts JSON as documented. PHP-serialized strings keep working. The data source returns JSON.
+
 ### Added
 - Documentation for publishing and using the provider
 - PUBLISHING.md with detailed instructions for maintainers
