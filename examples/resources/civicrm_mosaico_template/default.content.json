@@ -1,0 +1,242 @@
+{
+  "type": "template",
+  "customStyle": false,
+  "preheaderVisible": true,
+  "titleText": "TITLE",
+  "preheaderBlock": {
+    "type": "preheaderBlock",
+    "customStyle": false,
+    "id": "",
+    "backgroundColor": null,
+    "preheaderText": "",
+    "blockSpacing": {
+      "type": "blockSpacing",
+      "topPadding": null,
+      "bottomPadding": null,
+      "verticalSpacing": null,
+      "horizontalSpacing": null
+    },
+    "linkStyle": {
+      "type": "linkStyle",
+      "face": null,
+      "color": null,
+      "size": null,
+      "decoration": null
+    },
+    "preheaderLinkOption": "[unsubscribe_link]",
+    "longTextStyle": {
+      "type": "longTextStyle",
+      "face": null,
+      "color": null,
+      "size": null,
+      "lineHeight": null,
+      "align": null,
+      "linksColor": null
+    },
+    "unsubscribeText": "Unsubscribe",
+    "webversionText": "View in your browser"
+  },
+  "mainBlocks": {
+    "type": "blocks",
+    "blocks": [
+      {
+        "type": "logoBlock",
+        "customStyle": false,
+        "externalBackgroundVisible": true,
+        "image": {
+          "type": "image",
+          "src": "",
+          "url": "",
+          "alt": ""
+        },
+        "imageWidth": "258",
+        "externalTextStyle": {
+          "type": "textStyle",
+          "face": null,
+          "color": null,
+          "size": null,
+          "align": null
+        },
+        "id": "ko_logoBlock_1",
+        "externalBackgroundColor": null,
+        "blockSpacing": {
+          "type": "blockSpacing",
+          "topPadding": null,
+          "bottomPadding": null,
+          "verticalSpacing": null,
+          "horizontalSpacing": null
+        },
+        "backgroundColor": null,
+        "longTextStyle": {
+          "type": "longTextStyle",
+          "face": null,
+          "color": null,
+          "size": null,
+          "lineHeight": null,
+          "align": null,
+          "linksColor": null
+        }
+      },
+      {
+        "type": "titleBlock2",
+        "customStyle": false,
+        "bigTitleStyle": {
+          "type": "bigTitleStyle",
+          "face": null,
+          "color": null,
+          "size": null,
+          "align": null
+        },
+        "id": "ko_titleBlock2_1",
+        "externalBackgroundColor": null,
+        "backgroundColor": null,
+        "blockSpacing": {
+          "type": "blockSpacing",
+          "topPadding": null,
+          "bottomPadding": null,
+          "verticalSpacing": null,
+          "horizontalSpacing": null
+        },
+        "text": "Section Title"
+      },
+      {
+        "type": "textBlock",
+        "customStyle": false,
+        "backgroundColor": null,
+        "longTextStyle": {
+          "type": "longTextStyle",
+          "face": null,
+          "color": null,
+          "size": null,
+          "lineHeight": null,
+          "align": null,
+          "linksColor": null
+        },
+        "longText": "<p>Far far away, behind the word mountains, far from the countries <a href=\"\">Vokalia and Consonantia</a>, there live the blind texts.</p><p>Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>",
+        "id": "ko_textBlock_1",
+        "externalBackgroundColor": null,
+        "blockSpacing": {
+          "type": "blockSpacing",
+          "topPadding": null,
+          "bottomPadding": null,
+          "verticalSpacing": null,
+          "horizontalSpacing": null
+        }
+      }
+    ]
+  },
+  "theme": {
+    "type": "theme",
+    "frameTheme": {
+      "type": "frameTheme",
+      "backgroundColor": "#3f3f3f",
+      "longTextStyle": {
+        "type": "longTextStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "color": "#919191",
+        "size": "13",
+        "lineHeight": null,
+        "align": "left",
+        "linksColor": "#cccccc"
+      },
+      "blockSpacing": {
+        "type": "blockSpacing",
+        "topPadding": "4",
+        "bottomPadding": "4",
+        "verticalSpacing": "5",
+        "horizontalSpacing": "9"
+      },
+      "linkStyle": {
+        "type": "linkStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "color": "#ffffff",
+        "size": "13",
+        "decoration": "underline"
+      }
+    },
+    "contentTheme": {
+      "type": "contentTheme",
+      "longTextStyle": {
+        "type": "longTextStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "color": "#3f3f3f",
+        "size": "13",
+        "lineHeight": "normal",
+        "align": "left",
+        "linksColor": "#3f3f3f"
+      },
+      "externalBackgroundColor": "#bfbfbf",
+      "blockSpacing": {
+        "type": "blockSpacing",
+        "topPadding": "13",
+        "bottomPadding": "13",
+        "verticalSpacing": "5",
+        "horizontalSpacing": "9"
+      },
+      "externalTextStyle": {
+        "type": "textStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "color": "#f3f3f3",
+        "size": "18",
+        "align": null
+      },
+      "backgroundColor": "#ffffff",
+      "titleTextStyle": {
+        "type": "textStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "color": "#3f3f3f",
+        "size": "18",
+        "align": "left"
+      },
+      "buttonStyle": {
+        "type": "buttonStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "color": "#3f3f3f",
+        "size": "13",
+        "align": "left",
+        "buttonColor": "#bfbfbf",
+        "radius": "4",
+        "borderWidth": "0",
+        "borderColor": "#3f3f3f",
+        "verticalPadding": "6",
+        "horizontalPadding": "18"
+      },
+      "bigTitleStyle": {
+        "type": "bigTitleStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "color": "#3f3f3f",
+        "size": "22",
+        "align": "center"
+      },
+      "hrStyle": {
+        "type": "hrStyle",
+        "color": "#3f3f3f",
+        "hrWidth": "100",
+        "hrHeight": "1"
+      },
+      "bigButtonStyle": {
+        "type": "buttonStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "color": "#3f3f3f",
+        "size": "22",
+        "align": "center",
+        "buttonColor": "#bfbfbf",
+        "radius": "4",
+        "borderWidth": "0",
+        "borderColor": "#3f3f3f",
+        "verticalPadding": "12",
+        "horizontalPadding": "14"
+      },
+      "shareButtonStyle": {
+        "type": "shareButtonStyle",
+        "face": "Arial, Helvetica, sans-serif",
+        "iconColorType": "black",
+        "color": "#3f3f3f",
+        "size": "13",
+        "align": null,
+        "buttonColor": "#bfbfbf",
+        "radius": "4"
+      }
+    }
+  }
+}

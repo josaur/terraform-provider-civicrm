@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **`civicrm_location_type`**, **`civicrm_word_replacement`**, **`civicrm_job`**.
+- **`civicrm_mosaico_template`**: tested default payload (exported from the Mosaico editor) as example and documentation of the format.
 - **`civicrm_group`**: `saved_search_id` to manage smart groups. Also exported by the data source.
 - **`data.civicrm_option_group`**: look up an option group by name.
 - **`civicrm_eck_entity_type`** and **`civicrm_eck_subtype`**: manage entity types of the Entity Construction Kit extension (#16).
