@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`civicrm_scheduled_reminder`**: manage scheduled reminders.
 - **`civicrm_contact_layout`**: manage Contact Layout Editor layouts.
 - **`civicrm_form_processor`**, **`civicrm_form_processor_input`** and **`civicrm_form_processor_action`**.
+- **`civicrm_afform`**: manage FormBuilder forms.
 - **`civicrm_location_type`**, **`civicrm_word_replacement`**, **`civicrm_job`**.
 - **`civicrm_mosaico_template`**: tested default payload (exported from the Mosaico editor) as example and documentation of the format.
 - **`civicrm_group`**: `saved_search_id` to manage smart groups. Also exported by the data source.

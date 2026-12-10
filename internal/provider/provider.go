@@ -199,6 +199,7 @@ func (p *CiviCRMProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewFormProcessorResource,
 		NewFormProcessorInputResource,
 		NewFormProcessorActionResource,
+		NewAfformResource,
 		NewEckEntityTypeResource,
 		NewEckSubtypeResource,
 		NewMosaicoTemplateResource,
