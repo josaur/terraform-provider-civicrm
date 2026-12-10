@@ -49,5 +49,6 @@ In addition to the arguments above, the following attributes are exported:
 
 - `description` (String) A description of the group.
 - `is_active` (Boolean) Whether the group is active.
+- `saved_search_id` (Number) ID of the saved search of a smart group. Null for other groups.
 - `title` (String) The display title of the group.
 - `visibility` (String) The visibility of the group.

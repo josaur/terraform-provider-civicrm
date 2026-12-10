@@ -187,6 +187,8 @@ func (p *CiviCRMProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewActivityTypeResource,
 		NewOptionGroupResource,
 		NewOptionValueResource,
+		NewEckEntityTypeResource,
+		NewEckSubtypeResource,
 		NewMosaicoTemplateResource,
 		NewCiviOfficeDocumentEditorResource,
 		NewMessageTemplateResource,
@@ -200,6 +202,7 @@ func (p *CiviCRMProvider) Resources(ctx context.Context) []func() resource.Resou
 func (p *CiviCRMProvider) DataSources(ctx context.Context) []func() datasource.DataSource {
 	return []func() datasource.DataSource{
 		NewGroupDataSource,
+		NewOptionGroupDataSource,
 		NewACLRoleDataSource,
 		NewACLDataSource,
 		NewACLEntityRoleDataSource,
