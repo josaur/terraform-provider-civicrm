@@ -2,6 +2,7 @@ package provider_test
 
 import (
 	"fmt"
+	"os"
 	"regexp"
 	"testing"
 
@@ -30,6 +31,9 @@ resource "civicrm_financial_type" "test" {
 
 func TestAccGroupContact(t *testing.T) {
 	const addr = "civicrm_group_contact.test"
+	if os.Getenv("TF_ACC") == "" {
+		t.Skip("Acceptance tests skipped unless env 'TF_ACC' set")
+	}
 	testAccPreCheck(t)
 	client := newTestClient(t)
 	contact, err := client.Create("Contact", map[string]any{"contact_type": "Individual", "first_name": "TF", "last_name": "Member"})

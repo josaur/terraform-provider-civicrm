@@ -2,6 +2,7 @@ package provider_test
 
 import (
 	"fmt"
+	"os"
 	"regexp"
 	"testing"
 
@@ -10,6 +11,9 @@ import (
 )
 
 func TestAccUserContactDataSource(t *testing.T) {
+	if os.Getenv("TF_ACC") == "" {
+		t.Skip("Acceptance tests skipped unless env 'TF_ACC' set")
+	}
 	testAccPreCheck(t)
 	// Every installation has at least the user of the administrator.
 	matches, err := newTestClient(t).Get("UFMatch", [][]any{}, nil)
