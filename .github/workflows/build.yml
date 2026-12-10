@@ -137,6 +137,12 @@ jobs:
               "$key@https://github.com/systopia/$key/releases/download/$version/$key-$version.zip"
             docker compose exec -T civi cv en "$key"
           done
+          docker compose exec -T civi cv dl \
+            "action-provider@https://lab.civicrm.org/extensions/action-provider/-/archive/1.205/action-1.205.zip"
+          docker compose exec -T civi cv en action-provider
+          docker compose exec -T civi cv dl \
+            "form-processor@https://lab.civicrm.org/extensions/form-processor/-/archive/3.3.5/form-3.3.5.zip"
+          docker compose exec -T civi cv en form-processor
 
       # cv runs as root; the web server must be able to write what it created.
       - name: Fix ownership after installing extensions
