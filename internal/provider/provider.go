@@ -203,6 +203,9 @@ func (p *CiviCRMProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewSavedSearchResource,
 		NewSearchDisplayResource,
 		NewNavigationResource,
+		NewFinancialTypeResource,
+		NewGroupContactResource,
+		NewSettingResource,
 		// END GENERATED RESOURCES
 	}
 }
@@ -228,6 +231,11 @@ func (p *CiviCRMProvider) DataSources(ctx context.Context) []func() datasource.D
 		NewSearchDisplayDataSource,
 		NewNavigationDataSource,
 		NewCiviOfficeDocumentEditorDataSource,
+		NewCustomGroupDataSource,
+		NewCustomFieldDataSource,
+		NewOptionValueDataSource,
+		NewTagDataSource,
+		NewFinancialTypeDataSource,
 		// END GENERATED DATASOURCES
 	}
 }

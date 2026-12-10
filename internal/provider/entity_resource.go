@@ -16,6 +16,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
@@ -50,13 +51,15 @@ const (
 )
 
 type entityField struct {
-	name        string // Terraform attribute name
-	apiName     string // APIv4 field name, if different
-	kind        fieldKind
-	mode        fieldMode
-	forceNew    bool
-	volatile    bool // CiviCRM may change the value on its own, e.g. weights
-	description string
+	name     string // Terraform attribute name
+	apiName  string // APIv4 field name, if different
+	kind     fieldKind
+	mode     fieldMode
+	forceNew bool
+	volatile bool // CiviCRM may change the value on its own, e.g. weights
+	// defaultValue is used for a string field that is not configured.
+	defaultValue string
+	description  string
 }
 
 func (f entityField) api() string {
@@ -152,6 +155,10 @@ func (f entityField) attribute() schema.Attribute {
 		}
 		if f.kind == kindJSON {
 			a.Validators = []validator.String{jsonDocumentValidator{}}
+		}
+		if f.defaultValue != "" {
+			a.Computed = true
+			a.Default = stringdefault.StaticString(f.defaultValue)
 		}
 		return a
 	}
