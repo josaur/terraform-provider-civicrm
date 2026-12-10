@@ -24,6 +24,8 @@ type GroupDataSourceModel struct {
 	Description types.String `tfsdk:"description"`
 	IsActive    types.Bool   `tfsdk:"is_active"`
 	Visibility  types.String `tfsdk:"visibility"`
+
+	SavedSearchID types.Int64 `tfsdk:"saved_search_id"`
 }
 
 func NewGroupDataSource() datasource.DataSource {
@@ -62,6 +64,10 @@ func (d *GroupDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 			},
 			"visibility": schema.StringAttribute{
 				Description: "The visibility of the group.",
+				Computed:    true,
+			},
+			"saved_search_id": schema.Int64Attribute{
+				Description: "ID of the saved search of a smart group. Null for other groups.",
 				Computed:    true,
 			},
 		},
@@ -159,6 +165,8 @@ func (d *GroupDataSource) Read(ctx context.Context, req datasource.ReadRequest, 
 	if visibility, ok := GetString(result, "visibility"); ok {
 		config.Visibility = types.StringValue(visibility)
 	}
+
+	config.SavedSearchID = savedSearchIDValue(result)
 
 	diags = resp.State.Set(ctx, config)
 	resp.Diagnostics.Append(diags...)

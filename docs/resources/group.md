@@ -48,6 +48,24 @@ resource "civicrm_group" "west_region_volunteers" {
   is_active   = true
   parents     = [civicrm_group.volunteers.id]
 }
+
+# Smart group: members are defined by a saved search
+resource "civicrm_saved_search" "individuals" {
+  name       = "all_individuals"
+  label      = "All Individuals"
+  api_entity = "Contact"
+  api_params = jsonencode({
+    version = 4
+    select  = ["id"]
+    where   = [["contact_type", "=", "Individual"]]
+  })
+}
+
+resource "civicrm_group" "individuals" {
+  name            = "individuals"
+  title           = "Individuals"
+  saved_search_id = civicrm_saved_search.individuals.id
+}
 ```
 
 ## Argument Reference
@@ -69,6 +87,7 @@ The following arguments are supported:
 - `is_hidden` (Boolean) Whether the group is hidden from the user interface. Default: `false`.
 - `is_reserved` (Boolean) Whether the group is reserved (system group). Default: `false`.
 - `parents` (List of Number) List of parent group IDs for nested groups.
+- `saved_search_id` (Number) ID of the saved search that defines the members of a smart group. If not set, an existing link is left unchanged; removing the attribute does not turn a smart group back into a regular group, replace the resource for that.
 - `visibility` (String) The visibility of the group. Options: `User and User Admin Only`, `Public Pages`. Default: `User and User Admin Only`.
 
 ## Attributes Reference
