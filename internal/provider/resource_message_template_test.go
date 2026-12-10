@@ -1,6 +1,7 @@
 package provider_test
 
 import (
+	"os"
 	"strconv"
 	"testing"
 
@@ -18,6 +19,12 @@ import (
 // exists *before* any Terraform config references it.
 func TestAccMessageTemplateResource_ImportPreExisting(t *testing.T) {
 	const workflowName = "tf_acc_import_workflow"
+
+	// The row is seeded before resource.Test, which would otherwise be what
+	// skips this test when no CiviCRM instance is available.
+	if os.Getenv(resource.EnvTfAcc) == "" {
+		t.Skipf("Acceptance tests skipped unless env '%s' set", resource.EnvTfAcc)
+	}
 
 	client := newTestClient(t)
 	preExisting, err := client.Create("MessageTemplate", map[string]any{
