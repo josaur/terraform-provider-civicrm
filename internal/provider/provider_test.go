@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Caritas-Deutschland-Digitallabor/civicrm-terraform/internal/provider"
+	"github.com/josaur/terraform-provider-civicrm/internal/provider"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
